@@ -1,0 +1,8 @@
+{
+  "name": "@leafread/notes-sync-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "leafread-notes-sync": "./dist/cli.mjs"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "LeafRead Web Clipper",
+  "version": "1.0.0",
+  "description": "Clip any web article or selected passage (including paywalled & logged-in pages) into an offline EPUB 3 ebook on LeafRead / Answer Reader.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://api.leafread.app/*",
+    "https://readerapi.answer.ac.cn/*"
+  ],
+  "action": {
+    "default_title": "Clip to LeafRead",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "web-clipper@leafread.app",
+      "strict_min_version": "109.0"
+    }
+  }
+}

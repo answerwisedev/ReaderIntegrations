@@ -1,0 +1,19 @@
+{
+  "name": "leafread-integrations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official open-source integrations for LeafRead / Answer Reader: two-way Obsidian plugin, Logseq/SiYuan/Joplin sync CLI, and Manifest V3 Web Clipper.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/answerwisedev/ReaderIntegrations.git"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test packages/sync-core/test/sync-core.test.mjs packages/cli/test/joplin.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

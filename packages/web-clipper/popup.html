@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeafRead Web Clipper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="brand"><strong>LeafRead</strong> <span>Web Clipper</span></div>
+    <button id="toggleSettings" type="button" class="link-btn">Settings</button>
+  </header>
+
+  <section id="settingsPanel" class="panel hidden">
+    <label>
+      <span>Server</span>
+      <select id="serverUrl">
+        <option value="https://api.leafread.app">LeafRead Global (api.leafread.app)</option>
+        <option value="https://readerapi.answer.ac.cn">答案阅读国内 (readerapi.answer.ac.cn)</option>
+      </select>
+    </label>
+    <label>
+      <span>Clipper Token (<code>lr_mcp_...</code>)</span>
+      <input id="token" type="password" placeholder="Generate at /library/clip" />
+    </label>
+    <button id="saveSettings" type="button" class="primary">Save Settings</button>
+  </section>
+
+  <section id="clipPanel" class="panel">
+    <div id="modeRow" class="mode-row">
+      <label class="radio"><input type="radio" name="clipMode" value="page" checked /> Full Article</label>
+      <label class="radio"><input type="radio" name="clipMode" value="selection" /> Selection Only</label>
+    </div>
+
+    <label>
+      <span>Title</span>
+      <input id="title" type="text" placeholder="Article title" />
+    </label>
+    <label>
+      <span>Tags (comma-separated)</span>
+      <input id="tags" type="text" placeholder="tech, essay, research" />
+    </label>
+    <div class="grid-2">
+      <label>
+        <span>Format</span>
+        <select id="format">
+          <option value="epub">EPUB 3 (Recommended)</option>
+          <option value="md">Markdown</option>
+        </select>
+      </label>
+      <label>
+        <span>If Already Clipped</span>
+        <select id="dedupPolicy">
+          <option value="skip">Skip</option>
+          <option value="replace">Replace</option>
+          <option value="duplicate">Keep Copy</option>
+        </select>
+      </label>
+    </div>
+    <label class="check">
+      <input id="includeImages" type="checkbox" checked />
+      <span>Embed offline images & cover in EPUB</span>
+    </label>
+
+    <button id="clipBtn" type="button" class="primary">Clip to LeafRead</button>
+    <p id="status" class="status"></p>
+    <a id="openLink" class="open-link hidden" target="_blank" rel="noopener">Open in LeafRead Reader →</a>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

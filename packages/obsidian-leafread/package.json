@@ -1,0 +1,9 @@
+{
+  "name": "obsidian-leafread",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official Obsidian plugin for two-way LeafRead / Answer Reader note synchronization",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

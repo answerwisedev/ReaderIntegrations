@@ -1,0 +1,10 @@
+{
+  "id": "leafread-sync",
+  "name": "LeafRead Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Two-way sync your LeafRead / Answer Reader highlights, notes, reading status, ratings, and tags with Obsidian (Desktop & Mobile).",
+  "author": "AnswerWise / LeafRead",
+  "authorUrl": "https://leafread.app",
+  "isDesktopOnly": false
+}
