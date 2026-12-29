@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.answerwisedev/leafread",
+  "title": "LeafRead",
+  "description": "Read, search, and annotate EPUB/PDF/MD books and clip web articles in LeafRead.",
+  "version": "1.0.0",
+  "websiteUrl": "https://leafread.app",
+  "icons": [
+    {
+      "src": "https://leafread.app/site/app-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/answerwisedev/ReaderIntegrations",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.leafread.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token generated at https://leafread.app/library/mcp",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "LeafRead scoped MCP Personal Access Token (lr_mcp_...)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "lr_mcp_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
