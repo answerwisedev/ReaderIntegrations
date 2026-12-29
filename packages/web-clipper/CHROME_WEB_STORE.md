@@ -14,18 +14,18 @@
 
 ### Detailed Description
 ```text
-Turn any web article into a clean, offline-ready EPUB 3 ebook on LeafRead / Answer Reader.
+Turn any web article into a clean, offline-ready EPUB 3 or Markdown ebook on LeafRead / Answer Reader.
 
 Key Features:
-• Clip Full Articles or Highlighted Selections: Works on public blogs, news sites, technical docs, AND logged-in or paywalled pages (Substack, Medium, internal wikis, WeChat, Zhihu) by capturing the rendered DOM right from your active browser tab.
-• Offline Images & Cover Embedding: Automatically localizes article images and cover art inside the EPUB 3 package so your saved articles never suffer from broken links or hotlink protection.
-• Smart Organization & Deduplication: Automatically tags clippings with `web-clip`, files them under your `Clippings` shelf folder, and detects duplicate URLs.
-• Cross-Platform Sync & Two-Way Note Workflows: Read and highlight clipped EPUBs with native C++20 typography across Android, iPhone, iPad, macOS, HarmonyOS, and Web, and sync your highlights both ways with Obsidian, Notion, Joplin, Logseq, SiYuan, or Readwise.
+• Clip Full Articles or Highlighted Selections: Capture clean prose directly from your active browser tab, including logged-in pages and selected passages.
+• Offline Images & Cover Embedding: Automatically embeds article images and cover art inside the EPUB 3 package so saved articles stay readable offline without broken links.
+• Smart Organization & Deduplication: Automatically tags clippings, files them under your Clippings shelf folder, and avoids duplicate entries for the same URL.
+• Cross-Platform Reading: Read and annotate clipped ebooks across your mobile, desktop, and web LeafRead library.
 
 How to Use:
-1. Sign in at https://leafread.app/library/clip and generate a scoped Clipper Token (`lr_mcp_...`).
-2. Open the LeafRead Web Clipper popup → Settings → paste your token.
-3. Visit any article (or select a passage) and click "Clip to LeafRead".
+1. Sign in to LeafRead and generate a scoped Clipper Token in the Web Clipper settings.
+2. Open the extension popup, enter your server URL and token under Settings.
+3. Open any article (or highlight a passage) and click "Clip to LeafRead".
 ```
 
 ## 3. Chrome Web Store Privacy & Permission Justifications (Copy-Paste Ready)
