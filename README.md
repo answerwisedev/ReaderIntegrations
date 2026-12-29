@@ -1,6 +1,7 @@
 # LeafRead Integrations & Remote MCP (`ReaderIntegrations`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/leafread-notes-sync.svg)](https://www.npmjs.com/package/leafread-notes-sync)
 
 Official open-source integrations and Model Context Protocol (MCP) documentation for **[LeafRead](https://leafread.app)** / **[答案阅读](https://reader.answer.ac.cn)** — turning your distraction-free, C++20-powered e-book reader into an AI-native, second-brain-connected reading workflow.
 
@@ -67,24 +68,21 @@ LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)
 ### 1. Obsidian Plugin (`LeafRead Sync`)
 Install directly inside Obsidian: **Settings → Community Plugins → Browse → search "LeafRead Sync"** (or open [community.obsidian.md/plugins/leafread-sync](https://community.obsidian.md/plugins/leafread-sync)).
 
-### 2. Logseq / SiYuan / Joplin CLI (Zero Dependencies)
-`packages/cli/dist/cli.mjs` is pre-bundled with zero runtime dependencies — no `npm install` required:
+### 2. Logseq / SiYuan / Joplin CLI (`npx leafread-notes-sync`)
+Published on npm as [`leafread-notes-sync`](https://www.npmjs.com/package/leafread-notes-sync) (zero dependencies, Node.js 18+):
 ```bash
-git clone --depth 1 https://github.com/answerwisedev/ReaderIntegrations.git
-cd ReaderIntegrations
-
 # Logseq
-node packages/cli/dist/cli.mjs init --server https://api.leafread.app --token lr_mcp_... --dir ~/Logseq/pages/LeafRead --dialect logseq
-node packages/cli/dist/cli.mjs sync --dir ~/Logseq/pages/LeafRead
+npx leafread-notes-sync init --server https://api.leafread.app --token lr_mcp_... --dir ~/Logseq/pages/LeafRead --dialect logseq
+npx leafread-notes-sync sync --dir ~/Logseq/pages/LeafRead
 
 # SiYuan (思源笔记) + optional Kernel API mirror
-node packages/cli/dist/cli.mjs init --server https://api.leafread.app --token lr_mcp_... --dir ~/SiYuan/LeafRead --dialect siyuan
-node packages/cli/dist/cli.mjs sync --dir ~/SiYuan/LeafRead --siyuan-url http://127.0.0.1:6806 --siyuan-token <SIYUAN_TOKEN>
+npx leafread-notes-sync init --server https://api.leafread.app --token lr_mcp_... --dir ~/SiYuan/LeafRead --dialect siyuan
+npx leafread-notes-sync sync --dir ~/SiYuan/LeafRead --siyuan-url http://127.0.0.1:6806 --siyuan-token <SIYUAN_TOKEN>
 
 # Joplin Desktop Data API (enable Web Clipper service in Joplin Settings)
-node packages/cli/dist/cli.mjs init --server https://api.leafread.app --token lr_mcp_... --dir ~/.leafread-joplin --dialect joplin --joplin-token <JOPLIN_TOKEN>
-node packages/cli/dist/cli.mjs sync --dir ~/.leafread-joplin
-node packages/cli/dist/cli.mjs watch --dir ~/.leafread-joplin --interval 300
+npx leafread-notes-sync init --server https://api.leafread.app --token lr_mcp_... --dir ~/.leafread-joplin --dialect joplin --joplin-token <JOPLIN_TOKEN>
+npx leafread-notes-sync sync --dir ~/.leafread-joplin
+npx leafread-notes-sync watch --dir ~/.leafread-joplin --interval 300
 ```
 
 ### 3. Web Clipper Browser Extension (Chrome / Edge / Firefox)

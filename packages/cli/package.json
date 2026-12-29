@@ -8,7 +8,7 @@
   "homepage": "https://leafread.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/answerwisedev/ReaderIntegrations.git",
+    "url": "git+https://github.com/answerwisedev/ReaderIntegrations.git",
     "directory": "packages/cli"
   },
   "bugs": {
@@ -31,7 +31,7 @@
     "node": ">=18.0.0"
   },
   "bin": {
-    "leafread-notes-sync": "./dist/cli.mjs"
+    "leafread-notes-sync": "dist/cli.mjs"
   },
   "files": [
     "dist/cli.mjs",
