@@ -1,25 +1,54 @@
-# LeafRead Integrations (`ReaderIntegrations`)
+# LeafRead Integrations & Remote MCP (`ReaderIntegrations`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-Official open-source integrations for **[LeafRead](https://leafread.app)** / **[答案阅读](https://reader.answer.ac.cn)** — turning your distraction-free, C++20-powered e-book reader into an AI-native, second-brain-connected reading workflow.
+Official open-source integrations and Model Context Protocol (MCP) documentation for **[LeafRead](https://leafread.app)** / **[答案阅读](https://reader.answer.ac.cn)** — turning your distraction-free, C++20-powered e-book reader into an AI-native, second-brain-connected reading workflow.
 
 > Looking for the open-source C++20 reading & typesetting engine? See **[ReaderCore](https://github.com/answerwisedev/ReaderCore)**.
 
 ---
 
-## What's Inside
+## Remote Read-Write MCP Server (`https://api.leafread.app/mcp`)
+
+LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)** with **37 read-write tools**, **4 resources**, and **4 prompts** across EPUB, Markdown, TXT, and client-indexed PDFs.
+
+### Capabilities
+- **Library & Full-Text Reading**: `list_books`, `get_book_detail`, `get_book_toc`, `read_chapter` (paginated), `search_in_book`, `search_library`, `import_markdown_book` (compiles AI reports directly into EPUB 3 on your shelf), `update_book_metadata`, `delete_cloud_book` (title-confirmed).
+- **Annotations & Progress Write-Back**: `list_annotations`, `create_annotation`, `batch_create_annotations` (wire-compatible `BQA1` quote anchors synced to iOS, macOS, Android, HarmonyOS & Web), `update_annotation`, `delete_annotation`, `export_book_notes`, `get_reading_progress`, `update_reading_progress` (`BCR2`).
+- **Offline-Image Web Clipper**: `clip_url_to_book`, `clip_html_to_book` (SSRF-hardened fetcher, offline image localization, EPUB 3 compilation).
+- **Sharing, OPDS, Reading Groups & Stats**: temporary OPDS feeds, book share links, co-reading group annotations/replies/progress, reading session stats, and AI audiobook chapters.
+- **Security & Privacy**: Scoped `lr_mcp_` Bearer tokens (`read`, `write:notes`, `write:library`, `write:social`, `delete`), full audit log, and strict exclusion of private/locked books.
+
+### Quick Connect (Claude Desktop / Cursor / Windsurf / Antigravity)
+1. Sign in to **[leafread.app/library/mcp](https://leafread.app/library/mcp)** (CN: [reader.answer.ac.cn/library/mcp](https://reader.answer.ac.cn/library/mcp)) and generate a scoped Personal Access Token (`lr_mcp_...`).
+2. Add the Streamable HTTP endpoint to your MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "leafread": {
+      "url": "https://api.leafread.app/mcp",
+      "headers": {
+        "Authorization": "Bearer lr_mcp_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Open-Source Packages in This Repo
 
 | Package | Description | Platforms |
 |---|---|---|
-| [`packages/obsidian-leafread`](./packages/obsidian-leafread) | **Official Obsidian Plugin (`LeafRead Sync`)** — true two-way sync for highlights, notes, reading status, star ratings & tags without ever overwriting your reflections or `[[wikilinks]]`. | Obsidian Desktop, iOS & Android |
-| [`packages/cli`](./packages/cli) | **Two-Way Sync CLI (`leafread-notes-sync`)** — syncs with **Logseq**, **SiYuan (思源笔记)**, **Joplin Desktop Data API**, and any local Markdown vault. | Node.js 18+ (macOS / Linux / Windows) |
-| [`packages/web-clipper`](./packages/web-clipper) | **Manifest V3 Browser Extension** — clip public, logged-in, or paywalled web articles (or selected passages) into offline-image **EPUB 3** ebooks on your LeafRead shelf. | Chrome, Edge, Brave, Arc, Firefox |
+| [`packages/obsidian-leafread`](./packages/obsidian-leafread) | **Official Obsidian Plugin (`LeafRead Sync`)** — live in the [Obsidian Community Directory](https://community.obsidian.md/plugins/leafread-sync). True two-way sync for highlights, notes, status, ratings & tags. | Obsidian Desktop, iOS & Android |
+| [`packages/cli`](./packages/cli) | **Two-Way Sync CLI (`leafread-notes-sync`)** — zero-dependency CLI for **Logseq**, **SiYuan (思源笔记)**, **Joplin Desktop**, and local Markdown vaults. | Node.js 18+ (macOS / Linux / Windows) |
+| [`packages/web-clipper`](./packages/web-clipper) | **Manifest V3 Browser Extension** — clip public or logged-in web articles (or selected passages) into offline-image **EPUB 3** ebooks on your LeafRead shelf. | Chrome, Edge, Brave, Arc, Firefox |
 | [`packages/sync-core`](./packages/sync-core) | Zero-dependency TypeScript two-way Markdown sync engine shared by the Obsidian plugin and CLI. | Browser / Mobile / Node |
 
 ### Built-In Cloud Connectors (Zero Install)
 - **Notion Two-Way Sync** & **Readwise Two-Way Bridge** run directly in the LeafRead cloud — connect in 1 click at [leafread.app/library/integrations](https://leafread.app/library/integrations) (or [reader.answer.ac.cn/library/integrations](https://reader.answer.ac.cn/library/integrations)).
-- **Full Read-Write MCP Server (37 tools)** — connect Claude Desktop, Cursor, or Antigravity via Streamable HTTP at `https://api.leafread.app/mcp` (generate scoped tokens at `/library/mcp`).
 
 ---
 
@@ -36,28 +65,26 @@ Official open-source integrations for **[LeafRead](https://leafread.app)** / **[
 ## Quick Start
 
 ### 1. Obsidian Plugin (`LeafRead Sync`)
-1. Copy `packages/obsidian-leafread/manifest.json` and `packages/obsidian-leafread/main.js` into `<YourVault>/.obsidian/plugins/leafread-sync/`.
-2. Enable **LeafRead Sync** in Obsidian Settings → Community Plugins.
-3. Generate a sync token (`lr_mcp_...`) at `https://leafread.app/library/integrations` (or `https://reader.answer.ac.cn/library/integrations`) and paste it in plugin settings.
+Install directly inside Obsidian: **Settings → Community Plugins → Browse → search "LeafRead Sync"** (or open [community.obsidian.md/plugins/leafread-sync](https://community.obsidian.md/plugins/leafread-sync)).
 
-### 2. Logseq / SiYuan / Joplin CLI
+### 2. Logseq / SiYuan / Joplin CLI (`npx leafread-notes-sync`)
 ```bash
 # Logseq
-node packages/cli/dist/cli.mjs init --server https://api.leafread.app --token lr_mcp_... --dir ~/Logseq/pages/LeafRead --dialect logseq
-node packages/cli/dist/cli.mjs sync --dir ~/Logseq/pages/LeafRead
+npx leafread-notes-sync init --server https://api.leafread.app --token lr_mcp_... --dir ~/Logseq/pages/LeafRead --dialect logseq
+npx leafread-notes-sync sync --dir ~/Logseq/pages/LeafRead
 
 # SiYuan (思源笔记) + optional Kernel API mirror
-node packages/cli/dist/cli.mjs init --server https://api.leafread.app --token lr_mcp_... --dir ~/SiYuan/LeafRead --dialect siyuan
-node packages/cli/dist/cli.mjs sync --dir ~/SiYuan/LeafRead --siyuan-url http://127.0.0.1:6806 --siyuan-token <SIYUAN_TOKEN>
+npx leafread-notes-sync init --server https://api.leafread.app --token lr_mcp_... --dir ~/SiYuan/LeafRead --dialect siyuan
+npx leafread-notes-sync sync --dir ~/SiYuan/LeafRead --siyuan-url http://127.0.0.1:6806 --siyuan-token <SIYUAN_TOKEN>
 
 # Joplin Desktop Data API (enable Web Clipper service in Joplin Settings)
-node packages/cli/dist/cli.mjs init --server https://api.leafread.app --token lr_mcp_... --dir ~/.leafread-joplin --dialect joplin --joplin-token <JOPLIN_TOKEN>
-node packages/cli/dist/cli.mjs sync --dir ~/.leafread-joplin
-node packages/cli/dist/cli.mjs watch --dir ~/.leafread-joplin --interval 300
+npx leafread-notes-sync init --server https://api.leafread.app --token lr_mcp_... --dir ~/.leafread-joplin --dialect joplin --joplin-token <JOPLIN_TOKEN>
+npx leafread-notes-sync sync --dir ~/.leafread-joplin
+npx leafread-notes-sync watch --dir ~/.leafread-joplin --interval 300
 ```
 
 ### 3. Web Clipper Browser Extension (Chrome / Edge / Firefox)
-1. Open `chrome://extensions` (enable Developer Mode) → **Load unpacked** → select `packages/web-clipper`.
+1. Install from the Chrome Web Store / Microsoft Edge Add-ons, or load unpacked from `packages/web-clipper`.
 2. Open Settings in the popup, choose your server, and paste a clipper token generated at `/library/clip`.
 3. See [`packages/web-clipper/README.md`](./packages/web-clipper/README.md) for Firefox and **iOS / macOS Share Sheet Shortcut** setup.
 

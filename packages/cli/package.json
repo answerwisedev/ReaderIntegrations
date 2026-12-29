@@ -1,8 +1,40 @@
 {
-  "name": "@leafread/notes-sync-cli",
+  "name": "leafread-notes-sync",
   "version": "1.0.0",
   "type": "module",
+  "description": "Two-way reading highlights, notes, and metadata sync CLI between LeafRead / Answer Reader and Logseq, SiYuan, Joplin, or local Markdown vaults.",
+  "license": "MIT",
+  "author": "AnswerWise / LeafRead",
+  "homepage": "https://leafread.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/answerwisedev/ReaderIntegrations.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/answerwisedev/ReaderIntegrations/issues"
+  },
+  "keywords": [
+    "leafread",
+    "ebook",
+    "highlights",
+    "reading-notes",
+    "two-way-sync",
+    "logseq",
+    "siyuan",
+    "joplin",
+    "markdown",
+    "pkm",
+    "second-brain"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "bin": {
     "leafread-notes-sync": "./dist/cli.mjs"
-  }
+  },
+  "files": [
+    "dist/cli.mjs",
+    "README.md"
+  ]
 }
