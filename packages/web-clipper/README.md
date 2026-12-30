@@ -2,8 +2,15 @@
 
 ## 1. Chrome / Edge / Brave / Arc (Manifest V3)
 
+**Recommended (1-click install):**
+- **Chrome / Brave / Arc**: Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/leafread-web-clipper/mblppkadjfiilbjjijlnnalannmcplii)
+- **Microsoft Edge**: Install from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fgjlfgbhhjhnpakcfempdjdhpkajaigb)
+
+**Or load unpacked from source:**
 1. Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
 2. Click **Load unpacked** and select this folder: `ReaderIntegrations/packages/web-clipper`.
+
+**Configure & Clip:**
 3. Click the **LeafRead Web Clipper** toolbar icon → **Settings**:
    - Server: `https://api.leafread.app` (Global) or `https://readerapi.answer.ac.cn` (China)
    - Token: Generate a `lr_mcp_...` token with `read` + `write:library` scopes at `/library/clip`.

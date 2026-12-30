@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![npm version](https://img.shields.io/npm/v/leafread-notes-sync.svg)](https://www.npmjs.com/package/leafread-notes-sync)
+[![LeafRead MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/app.leafread.api/leaf-read/badges/score.svg)](https://glama.ai/mcp/connectors/app.leafread.api/leaf-read)
 
 Official open-source integrations and Model Context Protocol (MCP) documentation for **[LeafRead](https://leafread.app)** / **[答案阅读](https://reader.answer.ac.cn)** — turning your distraction-free, C++20-powered e-book reader into an AI-native, second-brain-connected reading workflow.
 
@@ -11,7 +12,9 @@ Official open-source integrations and Model Context Protocol (MCP) documentation
 
 ## Remote Read-Write MCP Server (`https://api.leafread.app/mcp`)
 
-LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)** with **37 read-write tools**, **4 resources**, and **4 prompts** across EPUB, Markdown, TXT, and client-indexed PDFs.
+Listed in the **[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=leafread)** (`io.github.answerwisedev/leafread`) and verified Healthy on **[Glama](https://glama.ai/mcp/connectors/app.leafread.api/leaf-read)** (`3.5/5 A`).
+
+LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)** with **37 read-write tools**, **4 resources**, and **4 prompts** across EPUB, Markdown, TXT, and client-indexed PDFs. Protocol discovery (`initialize`, `tools/list`, `resources/list`, `prompts/list`) works without credentials; tool execution requires a scoped `lr_mcp_...` Bearer token.
 
 ### Capabilities
 - **Library & Full-Text Reading**: `list_books`, `get_book_detail`, `get_book_toc`, `read_chapter` (paginated), `search_in_book`, `search_library`, `import_markdown_book` (compiles AI reports directly into EPUB 3 on your shelf), `update_book_metadata`, `delete_cloud_book` (title-confirmed).
@@ -45,7 +48,7 @@ LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)
 |---|---|---|
 | [`packages/obsidian-leafread`](./packages/obsidian-leafread) | **Official Obsidian Plugin (`LeafRead Sync`)** — live in the [Obsidian Community Directory](https://community.obsidian.md/plugins/leafread-sync). True two-way sync for highlights, notes, status, ratings & tags. | Obsidian Desktop, iOS & Android |
 | [`packages/cli`](./packages/cli) | **Two-Way Sync CLI (`leafread-notes-sync`)** — zero-dependency CLI for **Logseq**, **SiYuan (思源笔记)**, **Joplin Desktop**, and local Markdown vaults. | Node.js 18+ (macOS / Linux / Windows) |
-| [`packages/web-clipper`](./packages/web-clipper) | **Manifest V3 Browser Extension** — clip public or logged-in web articles (or selected passages) into offline-image **EPUB 3** ebooks on your LeafRead shelf. | Chrome, Edge, Brave, Arc, Firefox |
+| [`packages/web-clipper`](./packages/web-clipper) | **Manifest V3 Browser Extension** — live on **[Chrome Web Store](https://chromewebstore.google.com/detail/leafread-web-clipper/mblppkadjfiilbjjijlnnalannmcplii)** and **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fgjlfgbhhjhnpakcfempdjdhpkajaigb)**. Clip public or logged-in web articles (or selected passages) into offline-image **EPUB 3** ebooks on your LeafRead shelf. | Chrome, Edge, Brave, Arc, Firefox |
 | [`packages/sync-core`](./packages/sync-core) | Zero-dependency TypeScript two-way Markdown sync engine shared by the Obsidian plugin and CLI. | Browser / Mobile / Node |
 
 ### Built-In Cloud Connectors (Zero Install)
@@ -86,7 +89,7 @@ npx leafread-notes-sync watch --dir ~/.leafread-joplin --interval 300
 ```
 
 ### 3. Web Clipper Browser Extension (Chrome / Edge / Firefox)
-1. Install from the Chrome Web Store / Microsoft Edge Add-ons, or load unpacked from `packages/web-clipper`.
+1. Install directly from the **[Chrome Web Store](https://chromewebstore.google.com/detail/leafread-web-clipper/mblppkadjfiilbjjijlnnalannmcplii)** (Chrome / Brave / Arc) or **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/fgjlfgbhhjhnpakcfempdjdhpkajaigb)**, or load unpacked from `packages/web-clipper`.
 2. Open Settings in the popup, choose your server, and paste a clipper token generated at `/library/clip`.
 3. See [`packages/web-clipper/README.md`](./packages/web-clipper/README.md) for Firefox and **iOS / macOS Share Sheet Shortcut** setup.
 
