@@ -14,6 +14,8 @@ Official open-source integrations and Model Context Protocol (MCP) documentation
 
 Listed in the **[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=leafread)** (`io.github.answerwisedev/leafread`) and verified Healthy on **[Glama](https://glama.ai/mcp/connectors/app.leafread.api/leaf-read)** (`3.5/5 A`).
 
+![LeafRead 37-tool Read-Write Remote MCP Demo](./docs/demos/leafread-mcp-demo.gif)
+
 LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)** with **37 read-write tools**, **4 resources**, and **4 prompts** across EPUB, Markdown, TXT, and client-indexed PDFs. Protocol discovery (`initialize`, `tools/list`, `resources/list`, `prompts/list`) works without credentials; tool execution requires a scoped `lr_mcp_...` Bearer token.
 
 ### Capabilities
@@ -57,6 +59,8 @@ LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)
 ---
 
 ## Two-Way Sync Guarantees
+
+![LeafRead Two-Way Obsidian Sync Demo](./docs/demos/leafread-obsidian-sync-demo.gif)
 
 1. **Freeform Zone Protected**: Custom YAML frontmatter/properties and your own reflections/summaries/`[[wikilinks]]` above the divider are **never overwritten**.
 2. **Authoritative Anchors**: Original book quotes (`selectedText` + `BQA1` anchors) stay intact in LeafRead so highlights never drift on iPhone, iPad, Android, macOS, HarmonyOS, or Web.
