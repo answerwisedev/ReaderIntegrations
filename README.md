@@ -16,18 +16,20 @@ Listed in the **[Official MCP Registry](https://registry.modelcontextprotocol.io
 
 ![LeafRead 37-tool Read-Write Remote MCP Demo](./docs/demos/leafread-mcp-demo.gif)
 
-LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)** with **37 read-write tools**, **4 resources**, and **4 prompts** across EPUB, Markdown, TXT, and client-indexed PDFs. Protocol discovery (`initialize`, `tools/list`, `resources/list`, `prompts/list`) works without credentials; tool execution requires a scoped `lr_mcp_...` Bearer token.
+LeafRead hosts a standards-compliant **Streamable HTTP MCP server (`2025-03-26`)** with **37 read-write tools**, **4 resources**, and **4 prompts** across EPUB, Markdown, TXT, and client-indexed PDFs. Protocol discovery (`initialize`, `tools/list`, `resources/list`, `prompts/list`) works without credentials; tool execution supports **standard MCP OAuth 2.1** (RFC 9728, RFC 8414, RFC 7591 Dynamic Client Registration, mandatory S256 PKCE, rotating refresh tokens) as well as scoped `lr_mcp_...` Personal Access Tokens.
 
 ### Capabilities
 - **Library & Full-Text Reading**: `list_books`, `get_book_detail`, `get_book_toc`, `read_chapter` (paginated), `search_in_book`, `search_library`, `import_markdown_book` (compiles AI reports directly into EPUB 3 on your shelf), `update_book_metadata`, `delete_cloud_book` (title-confirmed).
 - **Annotations & Progress Write-Back**: `list_annotations`, `create_annotation`, `batch_create_annotations` (wire-compatible `BQA1` quote anchors synced to iOS, macOS, Android, HarmonyOS & Web), `update_annotation`, `delete_annotation`, `export_book_notes`, `get_reading_progress`, `update_reading_progress` (`BCR2`).
 - **Offline-Image Web Clipper**: `clip_url_to_book`, `clip_html_to_book` (SSRF-hardened fetcher, offline image localization, EPUB 3 compilation).
 - **Sharing, OPDS, Reading Groups & Stats**: temporary OPDS feeds, book share links, co-reading group annotations/replies/progress, reading session stats, and AI audiobook chapters.
-- **Security & Privacy**: Scoped `lr_mcp_` Bearer tokens (`read`, `write:notes`, `write:library`, `write:social`, `delete`), full audit log, and strict exclusion of private/locked books.
+- **Security & Privacy**: Standard OAuth 2.1 (`/.well-known/oauth-protected-resource`) + scoped `lr_mcp_` Bearer tokens (`read`, `write:notes`, `write:library`, `write:social`, `delete`), full audit log, and strict exclusion of private/locked books.
 
-### Quick Connect (Claude Desktop / Cursor / Windsurf / Antigravity)
-1. Sign in to **[leafread.app/library/mcp](https://leafread.app/library/mcp)** (CN: [reader.answer.ac.cn/library/mcp](https://reader.answer.ac.cn/library/mcp)) and generate a scoped Personal Access Token (`lr_mcp_...`).
-2. Add the Streamable HTTP endpoint to your MCP client configuration:
+### Quick Connect (Claude / ChatGPT / Cursor / Windsurf / Antigravity)
+- **Option A — 1-Click OAuth 2.1 (Claude Connectors / ChatGPT / Cursor / MCP Inspector)**: Simply enter the server URL `https://api.leafread.app/mcp` (CN: `https://readerapi.answer.ac.cn/mcp`) and sign in through the LeafRead consent screen — no manual token copy required.
+- **Option B — Personal Access Token (Headless CLI / JSON Config)**:
+  1. Sign in to **[leafread.app/library/mcp](https://leafread.app/library/mcp)** (CN: [reader.answer.ac.cn/library/mcp](https://reader.answer.ac.cn/library/mcp)) and generate a scoped Personal Access Token (`lr_mcp_...`).
+  2. Add the Streamable HTTP endpoint to your MCP client configuration:
 
 ```json
 {
