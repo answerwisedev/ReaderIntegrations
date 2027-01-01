@@ -4,7 +4,7 @@
 [![npm version](https://img.shields.io/npm/v/leafread-notes-sync.svg)](https://www.npmjs.com/package/leafread-notes-sync)
 [![LeafRead MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/app.leafread.api/leaf-read/badges/score.svg)](https://glama.ai/mcp/connectors/app.leafread.api/leaf-read)
 
-Official open-source integrations and Model Context Protocol (MCP) documentation for **[LeafRead](https://leafread.app)** / **[答案阅读](https://reader.answer.ac.cn)** — turning your distraction-free, C++20-powered e-book reader into an AI-native, second-brain-connected reading workflow.
+Official open-source integrations and Model Context Protocol (MCP) documentation for **[LeafRead](https://leafread.app)** ([App Store](https://apps.apple.com/us/app/leafread-epub-book-reader/id6852290525) · [Google Play](https://play.google.com/store/apps/details?id=ac.answer.reader)) / **[答案阅读](https://reader.answer.ac.cn)** — turning your distraction-free, C++20-powered e-book reader into an AI-native, second-brain-connected reading workflow.
 
 > Looking for the open-source C++20 reading & typesetting engine? See **[ReaderCore](https://github.com/answerwisedev/ReaderCore)**.
 
